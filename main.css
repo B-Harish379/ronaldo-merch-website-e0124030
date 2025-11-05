@@ -1,0 +1,701 @@
+/* Reset some basic elements */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* Smooth scrolling */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Add CSS variables at the root level */
+:root {
+  --color-beige: #f5f5dc;
+  --color-blanche: #d6d6cf;
+  --color-dbluue: #919ebd5f;
+}
+
+body {
+  font-family: "Montserrat", sans-serif;
+  line-height: 1.6;
+  background-color: var(--color-dbluue);
+}
+
+.container {
+  max-width: 1200px; /* consistent site width for centered content */
+  width: 100%;
+  margin: 0 auto;
+  padding: 0 16px; /* even side gutters */
+}
+
+/* Make the hero a full-bleed section even inside the centered container */
+.container > .hero{
+  position: relative;
+  left: 50%;
+  right: 50%;
+  margin-left: -50vw;  /* extend to the left edge */
+  margin-right: -50vw; /* extend to the right edge */
+  width: 100vw;
+  max-width: 100vw;
+}
+
+/* Hero Section */
+.hero {
+  position: relative;
+  height: 100vh; /* Full viewport height */
+  display: flex;
+  justify-content: center;
+  align-items: center; /* center vertically */
+  overflow: hidden; /* clip overflow */
+  z-index: 1; /* Ensure it does not overlap the product sections */
+}
+
+/* Ensure the hero content is visible */
+.hero-content {
+  position: relative; /* Ensure it is positioned above the overlay */
+  z-index: 3; /* Ensure it is above the overlay and background */
+  text-align: center; /* Center the text */
+  color: var(--color-beige); /* Ensure text is visible */
+  display: flex;
+  flex-direction: column;
+  align-items: center; /* Center items horizontally */
+  justify-content: center; /* Center items vertically */
+  max-width: 980px;
+  padding: 0 16px;
+}
+
+/* Overlay now handled by ::before gradient; keep element but hide to avoid double tint */
+.hero-overlay { display: none; }
+
+/* Static Ronaldo background */
+.hero::before {
+  content: "";
+  position: fixed; /* Keeps the image static */
+  top: 0;
+  left: 0;
+  width: 100%; /* Full width */
+  height: 100%; /* Full height */
+  background-image: url("/assets/hero.jpg");
+  background-size: cover;
+  background-position: center;
+  z-index: -2; /* Below overlay and content */
+  pointer-events: none; /* Allow interaction with other content */
+}
+
+/* Centered overlay with transparent ends (old-style intro-only) */
+.hero::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(1100px, 85%);
+  height: 100%;
+  z-index: 2; /* above background but below .hero-content (z-index:3) */
+  pointer-events: none;
+  /* horizontal gradient: transparent edges, dark center */
+  background: linear-gradient(90deg, rgba(0,0,0,0) 0%, rgba(0,0,0,0.55) 18%, rgba(0,0,0,0.55) 82%, rgba(0,0,0,0) 100%);
+}
+
+.hero-title {
+  font-size: 4rem;
+  font-weight: 700;
+  letter-spacing: 10px;
+  text-transform: uppercase;
+  margin: 0 0 20px 0; /* remove top offset for perfect centering */
+}
+
+/* Typing Animation Styles */
+.typing-text {
+  overflow: hidden;
+  white-space: nowrap;
+  margin: 0;
+  width: 0;
+  opacity: 0;
+  animation: typing 2s steps(40, end) forwards;
+}
+
+@keyframes typing {
+  0% {
+    width: 0;
+    opacity: 1;
+  }
+  100% {
+    width: 100%;
+    opacity: 1;
+  }
+}
+
+/* Delay each paragraph to create a sequence */
+.typing-text:nth-child(2) {
+  animation-delay: 0s;
+}
+
+.typing-text:nth-child(3) {
+  animation-delay: 0.25s;
+}
+
+.typing-text:nth-child(4) {
+  animation-delay: 0.5s;
+}
+
+.typing-text:nth-child(5) {
+  animation-delay: 0.75s;
+}
+
+/* Media Queries for Responsiveness */
+@media screen and (max-width: 768px) {
+  /* Off-canvas sidebar behavior on mobile */
+  .sidebar{ left: -260px; transition: left .25s ease; width: 240px; }
+  .sidebar.open{ left: 0; }
+  .container{ margin-left: 0; max-width: 100vw; padding: 0 12px; }
+  .menu-toggle{ display: flex; }
+  /* Make product cards visible without hover on touch devices */
+  .product-card{ opacity: 1; transform: none; }
+}
+
+/* Apply tablet breakpoint too so the drawer behavior starts earlier */
+@media screen and (max-width: 992px) {
+  .sidebar{ left: -260px; transition: left .25s ease; width: 240px; }
+  .sidebar.open{ left: 0; }
+  .container{ margin-left: 0; max-width: 100vw; padding: 0 12px; }
+}
+
+/* Mobile hamburger button */
+.menu-toggle{
+  position: fixed; top: 16px; left: 16px; z-index: 2000;
+  width: 42px; height: 34px; border: none; background: rgba(0,0,0,0.55); display: flex; flex-direction: column; justify-content: space-between; cursor: pointer; padding: 7px 8px; border-radius: 8px; box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+}
+.menu-toggle span{ display:block; height:3px; background: var(--color-beige); width:100%; border-radius:2px }
+/* Hide the hamburger while the drawer is open */
+body.menu-open .menu-toggle{ opacity:0; pointer-events:none }
+
+/* Sidebar backdrop */
+.sidebar-backdrop{ position: fixed; inset: 0; background: rgba(0,0,0,0.45); z-index: 1200; }
+.sidebar-backdrop[hidden]{ display: none !important; }
+
+/* Keep hero responsive tweaks for small screens */
+@media screen and (max-width: 768px) {
+  .hero::before,
+  .hero-overlay { width: 100%; }
+  .hero-title { font-size: 2.5rem; letter-spacing: 6px; }
+}
+
+/* Product Section */
+.product-section {
+  position: relative; /* Ensure it is positioned above the background */
+  margin: 20px auto 0 auto; /* Center each section */
+  padding: 20px 0; /* symmetric padding */
+  background-color: transparent; /* No background color */
+  z-index: 2; /* Ensure it is above the hero section */
+  max-width: 1200px; /* keep sections centered and consistent width */
+}
+
+/* Add margin to the bottom of the last product section */
+.product-section:last-of-type {
+  margin-bottom: 100px; /* Add space to ensure footer is visible */
+}
+
+/* Center the section title */
+.section-title {
+  font-size: 2.5rem;
+  margin-bottom: 20px;
+  color: var(--color-beige);
+  text-align: center; /* Center the title */
+}
+
+.product-slider {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+}
+
+.slider-wrapper {
+  display: flex; /* Arrange products in a row */
+  gap: 20px; /* Add spacing between products */
+  overflow-x: scroll; /* Enable horizontal scrolling */
+  scroll-behavior: smooth; /* Smooth scrolling */
+  padding: 20px 0;
+}
+
+.product-card {
+  flex: 0 0 300px; /* Fixed width for each product */
+  height: 350px; /* Fixed height for each product */
+  background-size: cover;
+  background-repeat: no-repeat;
+  background-position: center;
+  border-radius: 10px;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: center;
+  overflow: hidden;
+  
+}
+
+/* Hide product cards by default - they appear on hover */
+.product-card {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.3s ease-out, transform 0.3s ease-out;
+}
+
+/* Show cards when hovering over the slider wrapper */
+.product-slider:hover .product-card {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Apply animation delay for each product when appearing */
+.product-slider:hover .product-card:nth-child(1) {
+  transition-delay: 0.1s;
+}
+
+.product-slider:hover .product-card:nth-child(2) {
+  transition-delay: 0.2s;
+}
+
+.product-slider:hover .product-card:nth-child(3) {
+  transition-delay: 0.3s;
+}
+
+.product-slider:hover .product-card:nth-child(4) {
+  transition-delay: 0.4s;
+}
+
+.product-slider:hover .product-card:nth-child(5) {
+  transition-delay: 0.5s;
+}
+
+.product-slider:hover .product-card:nth-child(6) {
+  transition-delay: 0.6s;
+}
+
+.product-slider:hover .product-card:nth-child(7) {
+  transition-delay: 0.7s;
+}
+
+.product-slider:hover .product-card:nth-child(8) {
+  transition-delay: 0.8s;
+}
+
+
+.product-card .btn {
+  margin: 5px 0;
+  font-size: 0.9rem;
+  padding: 8px 15px;
+  background-color: var(--color-beige);
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  width: 80%;
+}
+
+.product-card .btn:hover {
+  background-color: #e0e0d1;
+}
+
+/* Hide Scrollbar */
+.slider-wrapper::-webkit-scrollbar {
+  display: none;
+}
+
+.slider-wrapper {
+  -ms-overflow-style: none; /* IE and Edge */
+  scrollbar-width: none; /* Firefox */
+}
+
+#slide1:checked ~ .slider-wrapper {
+  transform: translateX(0); /* Show the first slide */
+}
+
+#slide2:checked ~ .slider-wrapper {
+  transform: translateX(calc(-100%)); /* Move to the second slide */
+}
+
+#slide3:checked ~ .slider-wrapper {
+  transform: translateX(calc(-200%)); /* Move to the third slide */
+}
+
+#slide4:checked ~ .slider-wrapper {
+  transform: translateX(calc(-300%)); /* Move to the fourth slide */
+}
+
+#slide5:checked ~ .slider-wrapper {
+  transform: translateX(calc(-400%)); /* Move to the fifth slide */
+}
+
+#slide6:checked ~ .slider-wrapper {
+  transform: translateX(calc(-500%)); /* Move to the sixth slide */
+}
+
+#slide7:checked ~ .slider-wrapper {
+  transform: translateX(calc(-600%)); /* Move to the seventh slide */
+}
+
+#slide8:checked ~ .slider-wrapper {
+  transform: translateX(calc(-700%)); /* Move to the eighth slide */
+}
+
+/* Hide radio buttons used for navigation */
+input[type="radio"] {
+  display: none; /* Completely hide the radio buttons */
+}
+
+/* Remove the slider navigation dots */
+.slider-nav {
+  display: none; /* Hide the navigation dots */
+}
+
+.nav-btn {
+  width: 15px;
+  height: 15px;
+  background-color: var(--color-beige);
+  border-radius: 50%;
+  cursor: pointer;
+}
+
+.nav-btn:hover {
+  background-color: #e0e0d1;
+}
+.product-card:nth-child(1) {
+  background-image: url("assets/boot1.jpg");
+}
+
+.product-card:nth-child(2) {
+  background-image: url("assets/boot2.jpg");
+}
+
+.product-card:nth-child(3) {
+  background-image: url("assets/boot3.jpg");
+}
+
+.product-card:nth-child(4) {
+  background-image: url("assets/boot4.jpg");
+}
+
+.product-card:nth-child(5) {
+  background-image: url("assets/boot5.jpg");
+}
+
+.product-card:nth-child(6) {
+  background-image: url("assets/boot6.jpg");
+}
+
+.product-card:nth-child(7) {
+  background-image: url("assets/boot7.jpg");
+}
+
+.product-card:nth-child(8) {
+  background-image: url("assets/shoe1.jpg");
+}
+
+/* Jerseys and Shirts Section */
+.product-section:nth-of-type(2) .product-card:nth-child(1) {
+  background-image: url("assets/jersey1.jpg");
+}
+
+.product-section:nth-of-type(2) .product-card:nth-child(2) {
+  background-image: url("assets/jersey2.jpg");
+}
+
+.product-section:nth-of-type(2) .product-card:nth-child(3) {
+  background-image: url("assets/jersey3.jpg");
+}
+
+.product-section:nth-of-type(2) .product-card:nth-child(4) {
+  background-image: url("assets/jersey4.jpg");
+}
+
+.product-section:nth-of-type(2) .product-card:nth-child(5) {
+  background-image: url("assets/shirt1.jpg");
+}
+
+.product-section:nth-of-type(2) .product-card:nth-child(6) {
+  background-image: url("assets/shirt2.jpg");
+}
+
+.product-section:nth-of-type(2) .product-card:nth-child(7) {
+  background-image: url("assets/jersey5.jpg");
+}
+
+.product-section:nth-of-type(2) .product-card:nth-child(8) {
+  background-image: url("assets/jersey6.jpg");
+}
+
+.product-section:nth-of-type(2) .product-card:nth-child(9) {
+  background-image: url("assets/jersey7.jpg");
+}
+
+.product-section:nth-of-type(2) .product-card:nth-child(10) {
+  background-image: url("assets/jersey8.jpg");
+}
+
+
+/* Perfume Section */
+.product-section:nth-of-type(3) .product-card:nth-child(1) {
+  background-image: url("assets/perfume1.jpg");
+}
+
+.product-section:nth-of-type(3) .product-card:nth-child(2) {
+  background-image: url("assets/perfume2.jpg");
+}
+
+.product-section:nth-of-type(3) .product-card:nth-child(3) {
+  background-image: url("assets/perfume3.jpg");
+}
+
+.product-section:nth-of-type(3) .product-card:nth-child(4) {
+  background-image: url("assets/perfume4.jpg");
+}
+
+.product-section:nth-of-type(3) .product-card:nth-child(5) {
+  background-image: url("assets/perfume5.jpg");
+}
+
+.product-section:nth-of-type(3) .product-card:nth-child(6) {
+  background-image: url("assets/perfume6.jpg");
+}
+
+.product-section:nth-of-type(3) .product-card:nth-child(7) {
+  background-image: url("assets/perfume7.jpg");
+}
+
+.product-section:nth-of-type(3) .product-card:nth-child(8) {
+  background-image: url("assets/perfume8.jpg");
+}
+
+.btn {
+  display: block;
+  margin: 10px auto;
+  padding: 10px 20px;
+  background-color: var(--color-beige);
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  font-size: 1rem;
+}
+
+.btn:hover {
+  background-color: #e0e0d1;
+}
+
+/* Sidebar Styles */
+.sidebar {
+  position: fixed;
+  top: 0;
+  left: -260px; /* hidden by default; opens with .open */
+  width: 240px;
+  height: 100%;
+  background-color: #333;
+  color: #fff;
+  padding: 20px;
+  box-shadow: 2px 0 5px rgba(0, 0, 0, 0.1);
+  z-index: 1500;
+  transition: left .25s ease;
+}
+/* open state globally */
+.sidebar.open{ left: 0; }
+
+.sidebar h3 {
+  font-size: 1.5rem;
+  margin-bottom: 20px;
+  font-family: 'Montserrat', sans-serif;
+}
+
+.sidebar ul {
+  list-style: none;
+  padding: 0;
+}
+
+.sidebar ul li {
+  margin-bottom: 15px;
+}
+
+.sidebar ul li a {
+  color: #fff;
+  text-decoration: none;
+  font-size: 1rem;
+  font-family: 'Montserrat', sans-serif;
+  transition: color 0.3s;
+}
+
+.sidebar ul li a:hover {
+  color: #f39c12;
+}
+
+/* Container should not be pushed by sidebar; sidebar overlays */
+.container { margin-left: 0; }
+
+/* Footer Section */
+.footer {
+  background-color: var(--color-blanche);
+  padding: 20px 0;
+  text-align: center;
+  color: #333;
+  font-family: "Montserrat", sans-serif;
+  z-index: 3; /* Ensure it is above other content */
+  position: relative; /* Ensure it is part of the normal document flow */
+}
+
+.footer-content {
+  max-width: 1200px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 0 16px;
+}
+
+.footer-content p {
+  margin: 10px 0;
+  font-size: 1rem;
+}
+
+.social-icons {
+  margin: 10px 0;
+}
+
+.social-icons a {
+  margin: 0 10px;
+  display: inline-block;
+}
+
+.social-icons img {
+  width: 30px;
+  height: 30px;
+  transition: transform 0.3s ease;
+}
+
+.social-icons img:hover {
+  transform: scale(1.2); /* Slight zoom effect on hover */
+}
+
+/* Topbar */
+.topbar{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:10px 20px;
+  background:rgba(0,0,0,0.6);
+  color:var(--color-beige);
+  position:fixed;
+  width:100%;
+  z-index:1100;
+}
+.topbar .brand{font-weight:700}
+.top-actions{display:flex;gap:10px}
+.cart-btn{background:var(--color-beige);border:none;padding:6px 10px;border-radius:4px;cursor:pointer}
+
+.product-img{width:100%;height:180px;object-fit:cover;border-radius:6px}
+.product-title{margin:8px 0 0 0;color:#fff}
+.product-price{margin:4px 0 8px 0;color:var(--color-beige)}
+.product-actions{width:100%;display:flex;gap:8px;flex-direction:row;justify-content:center;padding:10px}
+
+.sidebar-bottom{position:absolute;bottom:20px;left:20px;right:20px}
+.signin-btn{width:100%;padding:10px;background:var(--color-beige);border:none;border-radius:6px;color:#000;cursor:pointer}
+
+/* product/cart pages */
+.product-page{padding:100px 20px}
+.cart-page{padding:100px 20px}
+.cart-item{display:flex;align-items:center;gap:14px;padding:12px 10px;border-bottom:1px solid rgba(0,0,0,0.08)}
+
+/* adjust container when topbar is fixed */
+.has-topbar .container{padding-top:80px}
+
+/* Floating cart for pages without a topbar (home) */
+.floating-cart{
+  position:fixed;
+  top:18px;
+  right:35px;
+  z-index:1200;
+}
+.floating-cart .cart-btn{padding:8px 12px;border-radius:6px}
+
+/* Auth pages */
+.auth-container{
+  min-height: 100vh;
+  display:flex;align-items:center;justify-content:center;
+  background: linear-gradient(180deg, rgba(0,0,0,0.2), rgba(0,0,0,0.6));
+}
+.auth-card{
+  width: 360px; max-width: 90vw;
+  background: rgba(255,255,255,0.9);
+  border-radius: 12px; padding: 24px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+}
+.auth-card h2{margin-bottom: 12px; font-family: 'Montserrat', sans-serif}
+.form-row{display:flex;flex-direction:column;margin:8px 0}
+.form-row label{font-size:0.9rem;margin-bottom:6px}
+.form-row input{padding:10px;border:1px solid #ddd;border-radius:6px;font-family:'Montserrat',sans-serif}
+.btn.full{width:100%}
+.muted{color:#555}
+.small{font-size:0.9rem}
+.error-text{color:#b00020;margin-top:8px}
+
+/* Shared page container + cards for cart/payment */
+.page-container{max-width:1100px;margin:0 auto}
+.card{
+  background: rgba(255,255,255,0.9);
+  border-radius: 12px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.12);
+  padding: 16px;
+}
+.cart-page .section-title, .product-page .section-title{ color: var(--color-beige); text-align:left; margin: 10px 0 16px 0 }
+
+/* Buttons */
+.btn{ display:inline-block; padding:10px 16px; border-radius:8px; border:1px solid transparent; cursor:pointer; font-family:'Montserrat',sans-serif }
+.btn-primary{ background: var(--color-beige); color:#000 }
+.btn-primary:hover{ filter: brightness(0.95) }
+.btn-outline{ background: transparent; border-color: #ccc; color:#222 }
+.btn-outline:hover{ background: rgba(0,0,0,0.05) }
+
+/* Cart page layout */
+.cart-layout{ display:grid; grid-template-columns: 2fr 1fr; gap:20px }
+.cart-list .cart-item:last-child{ border-bottom:none }
+.cart-item img{ width:86px;height:86px;object-fit:cover;border-radius:8px }
+.cart-item .item-title{ font-weight:600; color:#111 }
+.cart-item .item-meta{ color:#555; font-size:0.9rem }
+.cart-item .item-right{ margin-left:auto; text-align:right }
+.cart-item .item-price{ color:#111; font-weight:600 }
+
+.summary-card .row{ display:flex; justify-content:space-between; margin:8px 0 }
+.summary-card .total{ font-weight:700; font-size:1.1rem }
+.summary-actions{ display:flex; gap:10px; margin-top:12px }
+
+/* Payment page layout */
+.checkout-layout{ display:grid; grid-template-columns: 2fr 1fr; gap:20px }
+.payment-card .form-row{ margin:10px 0 }
+.payment-card input, .payment-card select{ width:100% }
+
+@media (max-width: 900px){
+  .cart-layout, .checkout-layout{ grid-template-columns: 1fr }
+}
+
+/* Product detail (Buy Now) page */
+.product-detail{ display:grid; grid-template-columns: 3fr 2fr; gap:20px }
+.gallery-card{ overflow: visible; }
+.gallery-card .main-image{
+  width:100%;
+  height:auto;
+  max-height: 360px; /* reduce vertical size */
+  object-fit: contain; /* show full image without cropping */
+  border-radius: 0; /* avoid trimming corners/sides visually */
+  display:block;
+  background:#fff; /* subtle backdrop for letterboxing */
+}
+.thumbs{ display:flex; gap:10px; margin-top:10px; flex-wrap: wrap }
+.thumbs img{ width:82px; height:82px; object-fit:cover; border-radius:8px; cursor:pointer; opacity:0.9; border:2px solid transparent }
+.thumbs img.active, .thumbs img:hover{ opacity:1; border-color: #ddd }
+.options{ margin-top:14px }
+.options .form-row{ margin:8px 0 }
+.options .actions{ display:flex; gap:10px; margin-top:10px }
+.info-card h2{ margin:0 0 8px 0 }
+.info-card .price{ font-size:1.4rem; font-weight:700; margin-bottom:10px; color:#111 }
+.info-card .desc{ color:#333; line-height:1.5 }
+
+@media (max-width: 1000px){
+  .product-detail{ grid-template-columns: 1fr }
+  .gallery-card .main-image{ max-height: 300px }
+}

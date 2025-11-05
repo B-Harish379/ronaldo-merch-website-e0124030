@@ -1,0 +1,44 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Product - Ronaldo Shop</title>
+    <link rel="stylesheet" href="main.css" />
+  </head>
+  <body class="has-topbar">
+    <header class="topbar">
+      <div class="brand">Ronaldo Shop</div>
+      <div class="top-actions"><button id="cart-btn" class="cart-btn">Cart (<span id="cart-count">0</span>)</button></div>
+    </header>
+
+    <main class="product-page">
+      <div class="page-container">
+        <div class="product-detail">
+          <!-- Left: gallery + options -->
+          <section class="card gallery-card">
+            <img id="pd-image" class="main-image" src="" alt="Product image" />
+            <div id="pd-thumbs" class="thumbs"></div>
+            <div class="options">
+              <div id="pd-sizes" class="form-row"></div>
+              <div class="actions">
+                <button id="add-to-cart" class="btn btn-outline">Add to Cart</button>
+                <button id="buy-now" class="btn btn-primary">Buy Now</button>
+              </div>
+            </div>
+          </section>
+
+          <!-- Right: info box -->
+          <aside class="card info-card">
+            <h2 id="pd-title">Loading...</h2>
+            <div class="price">$<span id="pd-price">0</span></div>
+            <p id="pd-desc" class="desc"></p>
+          </aside>
+        </div>
+      </div>
+    </main>
+
+    <script src="script.js" defer></script>
+    <script src="js/product.js" defer></script>
+  </body>
+</html>

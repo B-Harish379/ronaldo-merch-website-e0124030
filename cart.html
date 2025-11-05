@@ -1,0 +1,37 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Cart - Ronaldo Shop</title>
+    <link rel="stylesheet" href="main.css" />
+  </head>
+  <body class="has-topbar">
+    <header class="topbar">
+      <div class="brand">Ronaldo Shop</div>
+      <div class="top-actions"><button id="cart-btn" class="cart-btn">Cart (<span id="cart-count">0</span>)</button></div>
+    </header>
+
+    <main class="cart-page">
+      <div class="page-container">
+        <h2 class="section-title">Your Cart</h2>
+        <div class="cart-layout">
+          <section class="card cart-list">
+            <div id="cart-items">Loading...</div>
+          </section>
+          <aside class="card summary-card">
+            <h3>Order Summary</h3>
+            <div id="cart-summary" style="margin-top:8px"></div>
+            <div class="summary-actions">
+              <button class="btn btn-primary" id="checkout-btn">Checkout / Buy Now</button>
+              <button class="btn btn-outline" id="clear-cart">Clear Cart</button>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </main>
+
+    <script src="script.js" defer></script>
+    <script src="js/cart.js" defer></script>
+  </body>
+</html>

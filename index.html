@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <title>Ronaldo</title>
+    <meta name="description" content="" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="stylesheet" href="main.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <!-- Mobile Top Controls -->
+    <button id="menu-btn" class="menu-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="sidebar" title="Menu">
+      <span></span><span></span><span></span>
+    </button>
+    <div id="sidebar-backdrop" class="sidebar-backdrop" hidden></div>
+    <!-- Floating cart (small button) -->
+    <div class="floating-cart">
+      <button id="cart-btn" class="cart-btn">Cart (<span id="cart-count">0</span>)</button>
+    </div>
+
+    <!-- Main Container -->
+    <div class="container">
+      <!-- Hero Section -->
+      <section class="hero">
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+          <h1 class="hero-title typing-text">R O N A L D O</h1>
+          <p class="typing-text">Ronaldo is the greatest footballer of all time</p>
+          <p class="typing-text">Top goal scorer of all time</p>
+          <p class="typing-text">Mr. Champions League</p>
+          <p class="typing-text">SIUUUU</p>
+        </div>
+      </section>
+
+      <!-- Shoes and Boots Section -->
+      <div id="shoes-and-boots" class="product-section">
+        <h2 class="section-title">Shoes and Boots</h2>
+        <div class="product-slider">
+          <input type="radio" name="slider" id="slide1" checked />
+          <input type="radio" name="slider" id="slide2" />
+          <input type="radio" name="slider" id="slide3" />
+          <input type="radio" name="slider" id="slide4" />
+          <input type="radio" name="slider" id="slide5" />
+          <input type="radio" name="slider" id="slide6" />
+          <input type="radio" name="slider" id="slide7" />
+          <input type="radio" name="slider" id="slide8" />
+
+          <div class="slider-wrapper">
+            <!-- Each card now has a product link and explicit data-product-id matching seeded products in server -->
+            <div class="product-card" data-id="p1">
+              <a class="product-link" href="product.html?id=p1">
+                <h4 class="product-title">CR7 Mercurial</h4>
+                <p class="product-price">$120</p>
+              </a>
+              <div class="product-actions">
+                <button class="btn buy-now" data-id="p1">Buy Now</button>
+                <button class="btn add-to-cart" data-id="p1">Add to Cart</button>
+              </div>
+            </div>
+            <div class="product-card" data-id="p2">
+              <a class="product-link" href="product.html?id=p2">
+                <h4 class="product-title">CR7 Phantom</h4>
+                <p class="product-price">$135</p>
+              </a>
+              <div class="product-actions">
+                <button class="btn buy-now" data-id="p2">Buy Now</button>
+                <button class="btn add-to-cart" data-id="p2">Add to Cart</button>
+              </div>
+            </div>
+            <div class="product-card" data-id="p3">
+              <a class="product-link" href="product.html?id=p3">
+                <h4 class="product-title">CR7 Superfly</h4>
+                <p class="product-price">$110</p>
+              </a>
+              <div class="product-actions">
+                <button class="btn buy-now" data-id="p3">Buy Now</button>
+                <button class="btn add-to-cart" data-id="p3">Add to Cart</button>
+              </div>
+            </div>
+            <div class="product-card" data-id="p4">
+              <a class="product-link" href="product.html?id=p4">
+                <h4 class="product-title">CR7 Legend</h4>
+                <p class="product-price">$140</p>
+              </a>
+              <div class="product-actions">
+                <button class="btn buy-now" data-id="p4">Buy Now</button>
+                <button class="btn add-to-cart" data-id="p4">Add to Cart</button>
+              </div>
+            </div>
+            <div class="product-card" data-id="b5">
+              <a class="product-link" href="product.html?id=b5">
+                <h4 class="product-title">CR7 Vapor</h4>
+                <p class="product-price">$125</p>
+              </a>
+              <div class="product-actions">
+                <button class="btn buy-now" data-id="b5">Buy Now</button>
+                <button class="btn add-to-cart" data-id="b5">Add to Cart</button>
+              </div>
+            </div>
+            <div class="product-card" data-id="b6">
+              <a class="product-link" href="product.html?id=b6">
+                <h4 class="product-title">CR7 Strike</h4>
+                <p class="product-price">$115</p>
+              </a>
+              <div class="product-actions">
+                <button class="btn buy-now" data-id="b6">Buy Now</button>
+                <button class="btn add-to-cart" data-id="b6">Add to Cart</button>
+              </div>
+            </div>
+            <div class="product-card" data-id="b7">
+              <a class="product-link" href="product.html?id=b7">
+                <h4 class="product-title">CR7 Elite</h4>
+                <p class="product-price">$150</p>
+              </a>
+              <div class="product-actions">
+                <button class="btn buy-now" data-id="b7">Buy Now</button>
+                <button class="btn add-to-cart" data-id="b7">Add to Cart</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="slider-nav">
+            <label for="slide1" class="nav-btn"></label>
+            <label for="slide2" class="nav-btn"></label>
+            <label for="slide3" class="nav-btn"></label>
+            <label for="slide4" class="nav-btn"></label>
+            <label for="slide5" class="nav-btn"></label>
+            <label for="slide6" class="nav-btn"></label>
+            <label for="slide7" class="nav-btn"></label>
+            <label for="slide8" class="nav-btn"></label>
+          </div>
+        </div>
+      </div>
+
+      <!-- Jerseys and T-Shirts Section -->
+      <div id="jerseys-and-shirts" class="product-section">
+        <h2 class="section-title">Jerseys and T-Shirts</h2>
+        <div class="product-slider">
+          <div class="slider-wrapper">
+            <div class="product-card" data-id="p5">
+              <a class="product-link" href="product.html?id=p5">
+                <h4 class="product-title">CR7 Jersey (Home)</h4>
+                <p class="product-price">$75</p>
+              </a>
+              <div class="product-actions">
+                <button class="btn buy-now" data-id="p5">Buy Now</button>
+                <button class="btn add-to-cart" data-id="p5">Add to Cart</button>
+              </div>
+            </div>
+            <div class="product-card" data-id="j2">
+              <a class="product-link" href="product.html?id=j2">
+                <h4 class="product-title">CR7 Jersey (Away)</h4>
+                <p class="product-price">$75</p>
+              </a>
+              <div class="product-actions">
+                <button class="btn buy-now" data-id="j2">Buy Now</button>
+                <button class="btn add-to-cart" data-id="j2">Add to Cart</button>
+              </div>
+            </div>
+            <div class="product-card" data-id="j3">
+              <a class="product-link" href="product.html?id=j3">
+                <h4 class="product-title">CR7 Jersey (Third)</h4>
+                <p class="product-price">$75</p>
+              </a>
+              <div class="product-actions">
+                <button class="btn buy-now" data-id="j3">Buy Now</button>
+                <button class="btn add-to-cart" data-id="j3">Add to Cart</button>
+              </div>
+            </div>
+            <div class="product-card" data-id="j4">
+              <a class="product-link" href="product.html?id=j4">
+                <h4 class="product-title">CR7 Retro Jersey</h4>
+                <p class="product-price">$80</p>
+              </a>
+              <div class="product-actions">
+                <button class="btn buy-now" data-id="j4">Buy Now</button>
+                <button class="btn add-to-cart" data-id="j4">Add to Cart</button>
+              </div>
+            </div>
+            <div class="product-card" data-id="j5">
+              <a class="product-link" href="product.html?id=j5">
+                <h4 class="product-title">CR7 T-Shirt</h4>
+                <p class="product-price">$35</p>
+              </a>
+              <div class="product-actions">
+                <button class="btn buy-now" data-id="j5">Buy Now</button>
+                <button class="btn add-to-cart" data-id="j5">Add to Cart</button>
+              </div>
+            </div>
+            <div class="product-card" data-id="j6">
+              <a class="product-link" href="product.html?id=j6">
+                <h4 class="product-title">CR7 Graphic Tee</h4>
+                <p class="product-price">$40</p>
+              </a>
+              <div class="product-actions">
+                <button class="btn buy-now" data-id="j6">Buy Now</button>
+                <button class="btn add-to-cart" data-id="j6">Add to Cart</button>
+              </div>
+            </div>
+            <div class="product-card" data-id="j7">
+              <a class="product-link" href="product.html?id=j7">
+                <h4 class="product-title">CR7 Limited Edition</h4>
+                <p class="product-price">$90</p>
+              </a>
+              <div class="product-actions">
+                <button class="btn buy-now" data-id="j7">Buy Now</button>
+                <button class="btn add-to-cart" data-id="j7">Add to Cart</button>
+              </div>
+            </div>
+            <div class="product-card" data-id="j8">
+              <a class="product-link" href="product.html?id=j8">
+                <h4 class="product-title">CR7 Training Jersey</h4>
+                <p class="product-price">$60</p>
+              </a>
+              <div class="product-actions">
+                <button class="btn buy-now" data-id="j8">Buy Now</button>
+                <button class="btn add-to-cart" data-id="j8">Add to Cart</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Perfumes and Fragrance Section -->
+      <div id="perfumes-and-fragrance" class="product-section">
+        <h2 class="section-title">Perfumes and Fragrance</h2>
+        <div class="product-slider">
+          <div class="slider-wrapper">
+            <div class="product-card" data-id="p6">
+              <a class="product-link" href="product.html?id=p6">
+                <h4 class="product-title">CR7 Perfume</h4>
+                <p class="product-price">$45</p>
+              </a>
+              <div class="product-actions">
+                <button class="btn buy-now" data-id="p6">Buy Now</button>
+                <button class="btn add-to-cart" data-id="p6">Add to Cart</button>
+              </div>
+            </div>
+            <div class="product-card" data-id="pf2">
+              <a class="product-link" href="product.html?id=pf2">
+                <h4 class="product-title">CR7 Legacy</h4>
+                <p class="product-price">$50</p>
+              </a>
+              <div class="product-actions">
+                <button class="btn buy-now" data-id="pf2">Buy Now</button>
+                <button class="btn add-to-cart" data-id="pf2">Add to Cart</button>
+              </div>
+            </div>
+            <div class="product-card" data-id="pf3">
+              <a class="product-link" href="product.html?id=pf3">
+                <h4 class="product-title">CR7 Game On</h4>
+                <p class="product-price">$48</p>
+              </a>
+              <div class="product-actions">
+                <button class="btn buy-now" data-id="pf3">Buy Now</button>
+                <button class="btn add-to-cart" data-id="pf3">Add to Cart</button>
+              </div>
+            </div>
+            <div class="product-card" data-id="pf4">
+              <a class="product-link" href="product.html?id=pf4">
+                <h4 class="product-title">CR7 Play It Cool</h4>
+                <p class="product-price">$46</p>
+              </a>
+              <div class="product-actions">
+                <button class="btn buy-now" data-id="pf4">Buy Now</button>
+                <button class="btn add-to-cart" data-id="pf4">Add to Cart</button>
+              </div>
+            </div>
+            <div class="product-card" data-id="pf5">
+              <a class="product-link" href="product.html?id=pf5">
+                <h4 class="product-title">CR7 Origins</h4>
+                <p class="product-price">$52</p>
+              </a>
+              <div class="product-actions">
+                <button class="btn buy-now" data-id="pf5">Buy Now</button>
+                <button class="btn add-to-cart" data-id="pf5">Add to Cart</button>
+              </div>
+            </div>
+            <div class="product-card" data-id="pf6">
+              <a class="product-link" href="product.html?id=pf6">
+                <h4 class="product-title">CR7 Bold</h4>
+                <p class="product-price">$49</p>
+              </a>
+              <div class="product-actions">
+                <button class="btn buy-now" data-id="pf6">Buy Now</button>
+                <button class="btn add-to-cart" data-id="pf6">Add to Cart</button>
+              </div>
+            </div>
+            <div class="product-card" data-id="pf7">
+              <a class="product-link" href="product.html?id=pf7">
+                <h4 class="product-title">CR7 Signature</h4>
+                <p class="product-price">$55</p>
+              </a>
+              <div class="product-actions">
+                <button class="btn buy-now" data-id="pf7">Buy Now</button>
+                <button class="btn add-to-cart" data-id="pf7">Add to Cart</button>
+              </div>
+            </div>
+            <div class="product-card" data-id="pf8">
+              <a class="product-link" href="product.html?id=pf8">
+                <h4 class="product-title">CR7 Drive</h4>
+                <p class="product-price">$47</p>
+              </a>
+              <div class="product-actions">
+                <button class="btn buy-now" data-id="pf8">Buy Now</button>
+                <button class="btn add-to-cart" data-id="pf8">Add to Cart</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Sidebar -->
+      <div class="sidebar" id="sidebar">
+        <h3>Categories</h3>
+        <ul>
+          <li><a href="#shoes-and-boots">Shoes and Boots</a></li>
+          <li><a href="#jerseys-and-shirts">Jerseys and T-Shirts</a></li>
+          <li><a href="#perfumes-and-fragrance">Perfumes and Fragrance</a></li>
+        </ul>
+        <div class="sidebar-bottom">
+          <button id="signin-btn" class="signin-btn">Sign In / Login</button>
+        </div>
+      </div>
+
+      <!-- Footer Section -->
+      <footer class="footer">
+        <div class="footer-content">
+          <p>Follow us on:</p>
+          <div class="social-icons">
+            <a href="https://www.facebook.com" target="_blank">
+              <img src="/assets/facebook.jpg" alt="Facebook" />
+            </a>
+            <a href="https://www.twitter.com" target="_blank">
+              <img src="/assets/twitter.jpg" alt="Twitter" />
+            </a>
+            <a href="https://www.instagram.com" target="_blank">
+              <img src="/assets/instagram.jpg" alt="Instagram" />
+            </a>
+            <a href="https://www.linkedin.com" target="_blank">
+              <img src="/assets/facebook1.jpg" alt="LinkedIn" />
+            </a>
+          </div>
+          <p>&copy; 2025 Ronaldo Web Design. All rights reserved.</p>
+        </div>
+      </footer>
+
+    </div>
+
+    <script src="script.js" defer></script>
+  </body>
+</html>
